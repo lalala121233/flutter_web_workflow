@@ -1,0 +1,83 @@
+{
+  "project_info": {
+    "project_number": "720381478368",
+    "firebase_url": "https://lily-s-org-default-rtdb.firebaseio.com",
+    "project_id": "lily-s-org",
+    "storage_bucket": "lily-s-org.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:720381478368:android:6fe9f846f588236e301785",
+        "android_client_info": {
+          "package_name": "com.example.flutter_web_workflow"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "720381478368-rmcvr6djbketpvla13mrt9j6gsnmlo5m.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAPEpUIUyI5CKqeXJDkMiNi1IQa-BbHySw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "720381478368-rmcvr6djbketpvla13mrt9j6gsnmlo5m.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "720381478368-0b3lh2cmh4ao4js2pbkstouemqq7b5t7.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.lilianahey"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:720381478368:android:489ce1bce104452a301785",
+        "android_client_info": {
+          "package_name": "com.example.lilianahey"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "720381478368-rmcvr6djbketpvla13mrt9j6gsnmlo5m.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAPEpUIUyI5CKqeXJDkMiNi1IQa-BbHySw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "720381478368-rmcvr6djbketpvla13mrt9j6gsnmlo5m.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "720381478368-0b3lh2cmh4ao4js2pbkstouemqq7b5t7.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.lilianahey"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
