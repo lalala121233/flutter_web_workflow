@@ -1,16 +1,24 @@
 import 'package:flutter/material.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_database/firebase_database.dart';
+
 class ReadScreen extends StatelessWidget {
   const ReadScreen({super.key});
 
-  Future<List<Map<String, dynamic>>> _fetchItems() async {
-    final snapshot = await FirebaseFirestore.instance
-        .collection('items')
-        .get();
+  Future<List<Map<String, dynamic>>> _fetchUsers() async {
+    final snapshot = await FirebaseDatabase.instance.ref('users').get();
+    if (!snapshot.exists) return [];
 
-    return snapshot.docs
-        .map((doc) => {'id': doc.id, ...doc.data()})
-        .toList();
+    final data = snapshot.value;
+    if (data is Map) {
+      return data.entries.map((e) {
+        final val = e.value;
+        return {
+          'id': e.key.toString(),
+          if (val is Map) ...Map<String, dynamic>.from(val),
+        };
+      }).toList();
+    }
+    return [];
   }
 
   @override
@@ -18,7 +26,7 @@ class ReadScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Чтение из БД')),
       body: FutureBuilder<List<Map<String, dynamic>>>(
-        future: _fetchItems(),
+        future: _fetchUsers(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
@@ -34,9 +42,14 @@ class ReadScreen extends StatelessWidget {
             itemCount: items.length,
             itemBuilder: (context, index) {
               final item = items[index];
+              final title = item['name'] ??
+                  item['email'] ??
+                  item['title'] ??
+                  item['login'] ??
+                  item['id'];
               return ListTile(
-                title: Text(item['title']?.toString() ?? 'Без названия'),
-                subtitle: Text(item['id']?.toString() ?? ''),
+                title: Text(title.toString()),
+                subtitle: Text('ID: ${item['id']}'),
               );
             },
           );
